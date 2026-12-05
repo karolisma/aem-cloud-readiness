@@ -75,7 +75,7 @@ Rules 011–013 cover this. Check the dates against the live page before quoting
 - **Impact:** Low (advisory)
 - **Adobe rule:** None
 - **Evidence:** Documented. Adobe calls `.config`, `.cfg` and `sling:OsgiConfig` XML "superseded" by `.cfg.json`. It doesn't call them unsupported.
-- **Adobe skill:** `osgi-cloud-manager`
+- **Adobe skill:** `osgiConfig` (the migration skill's "OSGi configs → Cloud Manager" branch; it converts these formats to `.cfg.json`)
 - **Scanner:** `sling:OsgiConfig` nodes, `.config` and `.cfg` files in `config*` folders.
 
 **Fix:** convert to `<PID>.cfg.json` (or `<factoryPID>~<name>.cfg.json`). Use `$[env:NAME]`, `$[secret:NAME]` or `$[env:NAME;default=value]` for values that differ per environment. Adobe prefers inline values in Git for Stage and Production unless the value is a secret. See [Configuring OSGi][osgi].
@@ -84,7 +84,7 @@ Rules 011–013 cover this. Check the dates against the live page before quoting
 - **Impact:** High
 - **Adobe rule:** `SupportedRunmode` (Code Smell, Minor)
 - **Evidence:** Documented that custom run modes aren't possible. What happens to the folder at runtime is not documented.
-- **Adobe skill:** `osgi-cloud-manager` (flags them)
+- **Adobe skill:** `osgiConfig` (flags unsupported `config.*` folders, doesn't move or rename them)
 - **Scanner:** any `config.<x>` folder outside the 15 supported names.
 
 **Supported folders:** `config`, `config.author`, `config.publish`, `config.dev`, `config.rde`, `config.stage`, `config.prod`, and `author` or `publish` combined with `dev`, `rde`, `stage` or `prod`. The service comes first: `config.author.dev`, never `config.dev.author`. There is no `config.preview`. Preview uses the publish configuration.
@@ -152,8 +152,8 @@ Rules 011–013 cover this. Check the dates against the live page before quoting
 ## AEMCS-004: Administrative sessions and resource resolvers
 - **Impact:** Medium
 - **Adobe rule:** None dedicated. May surface through the deprecated-API rules (`java:S1874`, `CQRules:AMSCORE-553`).
-- **Evidence:** Inferred. These methods are deprecated and have been restricted by an allow-list since AEM 6.3, but no AEMaaCS page says they fail at runtime. Test on the Cloud SDK before calling it a blocker.
-- **Adobe skill:** none
+- **Evidence:** Inferred. These methods are deprecated and have been restricted by an allow-list since AEM 6.3, but no AEMaaCS documentation page says they fail at runtime. Adobe's own skill now does: its `admin-resource-resolver` guide (code-assessment 1.2.0, 4 December 2026) says code that opens a resolver as admin fails at runtime after the migration. Test on the Cloud SDK before calling it a blocker.
+- **Adobe skill:** `admin-resource-resolver` (guided: it proposes the service user's permissions and asks before writing them)
 - **Scanner:** `loginAdministrative(`, `getAdministrativeResourceResolver(`, `getAdministrativeSession(`.
 
 **Fix:** create a service user with least-privilege ACLs through repoinit, map it with a `ServiceUserMapperImpl.amended` config, and call `getServiceResourceResolver()` with the subservice name.
