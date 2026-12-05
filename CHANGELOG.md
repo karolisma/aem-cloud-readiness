@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+Monthly check of Adobe's sources, 5 December 2026.
+
+- AEMCS-004 (administrative sessions and resource resolvers) now names Adobe's new `admin-resource-resolver` pattern as the fix, and notes that Adobe's guide says this code fails at runtime on Cloud Service.
+- AEMCS-002 and AEMCS-003 name Adobe's OSGi configuration branch as `osgiConfig`. The earlier name, `osgi-cloud-manager`, no longer appears in Adobe's skills.
+- New `skills/aem-cloud-readiness/references/sources.md` records what each Adobe source looked like at the last check.
+- No change to the scanner, the rule count or the deprecated-API dates.
+
 ## v0.4.3 (21 November 2026)
 
 - README: "Where it fits" now says when Adobe's `aemanalyser-maven-plugin` and `code-assessment` skill are the better choice, with a side-by-side run of both scanners on We.Retail and WKND. No change in behaviour.
